@@ -1,0 +1,21 @@
+text,attendu,difficulte,erreur_connue
+"Commande reçue en deux jours, emballage soigné et produit conforme",POSITIVE,,
+"Très satisfait de mon achat, je recommande vivement ce vendeur",POSITIVE,,
+"Service impeccable et livraison en avance, un vrai plaisir",POSITIVE,,
+"Produit conforme à la description, très bonne qualité",POSITIVE,,
+"Livraison rapide, emballage soigné et article parfait",POSITIVE,,
+"Excellente surprise, je recommanderai sans hésiter",POSITIVE,,
+"Très bon article, correspond parfaitement à mes attentes",POSITIVE,,
+"Produit arrivé cassé, emballage abîmé et inutilisable",NEGATIVE,,
+"Service client injoignable et aucun geste commercial",NEGATIVE,,
+"Facture erronée et aucun remboursement après relance",NEGATIVE,,
+"Colis jamais arrivé, service déplorable et aucun suivi",NEGATIVE,,
+"Arrivé cassé et service après-vente injoignable",NEGATIVE,,
+"Décevant, ne correspond pas du tout à la commande passée",NEGATIVE,,
+"Pas déçu du tout, je recommande ce produit",POSITIVE,négation,
+"Je ne regrette absolument pas cet achat malgré le prix",POSITIVE,négation,
+"Produit correct mais finitions très moyennes",POSITIVE,avis mitigé,
+"Excellent vinyle, la qualité sonore sur ma platine est magique",POSITIVE,domaine différent,
+"Arrivé cassé, bravo le transporteur pour le soin",NEGATIVE,ironie,
+"Arrivé cassé, bravo pour cet emballage soigné et impeccable",NEGATIVE,ironie,Ironie : le vocabulaire élogieux trompe le modèle linéaire
+"Ce n'est vraiment pas le produit que je recommanderais",NEGATIVE,négation,Négation complexe : présence du verbe recommander

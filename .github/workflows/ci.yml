@@ -1,7 +1,7 @@
 name: CI
 on: [push, pull_request]
 jobs:
-  tp1:
+  tp4:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -9,8 +9,16 @@ jobs:
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - name: Environnement virtuel et dépendances
-        run: python -m venv .venv && . .venv/bin/activate && pip install pandas scikit-learn pytest
+        run: python -m venv .venv && . .venv/bin/activate && pip install pandas scikit-learn joblib fastapi uvicorn pydantic pytest httpx
       - name: Diagnostic
         run: . .venv/bin/activate && python scripts/check_setup.py
-      - name: Tests
-        run: . .venv/bin/activate && pytest -q
+      - name: Modèle de démonstration
+        run: . .venv/bin/activate && python src/train.py
+      - name: Outils de qualité (TP4)
+        run: . .venv/bin/activate && pip install -r requirements-dev.txt
+      - name: ruff
+        run: . .venv/bin/activate && ruff check .
+      - name: mypy
+        run: . .venv/bin/activate && mypy api
+      - name: Tests et couverture
+        run: . .venv/bin/activate && pytest -q --cov=api --cov-report=term-missing --cov-fail-under=95

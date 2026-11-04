@@ -9,8 +9,7 @@ import streamlit as st
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-from src.predict import predict
-
+from src.predict import predict  # noqa: E402
 
 st.set_page_config(
     page_title="Analyse de sentiments",

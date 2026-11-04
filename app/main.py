@@ -1,10 +1,9 @@
 
-from pathlib import Path
 
 from fastapi import FastAPI, HTTPException
 from pydantic import BaseModel, Field
 
-from src.predict import predict, MODELE
+from src.predict import MODELE, predict
 
 app = FastAPI(
     title="Sentiment Analysis API",
@@ -38,6 +37,6 @@ def prediction(request: PredictionRequest):
     try:
         return predict(request.texte)
     except FileNotFoundError as exc:
-        raise HTTPException(status_code=503, detail=str(exc))
+        raise HTTPException(status_code=503, detail=str(exc)) from exc
     except ValueError as exc:
-        raise HTTPException(status_code=422, detail=str(exc))
+        raise HTTPException(status_code=422, detail=str(exc)) from exc

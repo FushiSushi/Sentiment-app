@@ -24,6 +24,7 @@ mlflow.db
 !.vscode/settings.json
 !.vscode/extensions.json
 .idea/
+.claude/
 .DS_Store
 Thumbs.db
 
@@ -31,3 +32,9 @@ Thumbs.db
 .pytest_cache/
 .coverage
 htmlcov/
+
+# TP4
+.hypothesis/
+.mypy_cache/
+.ruff_cache/
+!data/jeu_or.csv
