@@ -1,0 +1,12 @@
+.................................................................xx..... [ 68%]
+.................................                                        [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:37
+  C:\Users\Kholoud\Documents\5IIR\IA-DEV-DEP\sentiment-app\.venv\Lib\site-packages\starlette\testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ===========================
+XFAIL tests/test_jeu_or.py::test_pas_d_erreur_franche[ligne-17] - Négation complexe : présence du verbe recommander
+XFAIL tests/test_jeu_or.py::test_pas_d_erreur_franche[ligne-18] - Avis mitigé : présence du terme positif qualité
+103 passed, 2 xfailed, 1 warning in 84.05s (0:01:24)

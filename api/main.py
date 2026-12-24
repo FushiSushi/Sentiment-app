@@ -6,6 +6,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI, HTTPException, Request
 
 from api.model import SentimentClassifier
+from api.rag_router import router as rag_router
 from api.schemas import PredictRequest, PredictResponse
 
 
@@ -17,6 +18,7 @@ async def lifespan(app: FastAPI) -> AsyncGenerator[None, None]:
 
 
 app = FastAPI(title="API Analyse de sentiment", lifespan=lifespan)
+app.include_router(rag_router)
 
 
 @app.get("/health")

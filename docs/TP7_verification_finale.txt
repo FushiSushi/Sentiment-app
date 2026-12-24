@@ -1,0 +1,10 @@
+== Prérequis du TP7 ==
+  [OK       ] P1  Python 3.12.0 (3.11 ou plus requis)
+  [OK       ] P2  openai 3.66.0 | python-dotenv 1.2.4 | pydantic 2.14.4 | sentence-transformers 6.3.0 | chromadb 1.5.9 | torch 2.16.0+cpu
+  [OK       ] P3  serveur joignable sur http://localhost:11434/v1 (4 modèle(s))
+  [OK       ] P4  modèle qwen2.5:3b présent
+  [OK       ] P5  génération JSON valide en 10.1 s (le premier appel charge le modèle)
+  [OK       ] P6  embeddings granite-embedding-107m-multilingual : dimension 384, 5.5 s, proche 0.78 > loin 0.45
+  [OK       ] P7  66 Go libres sur le disque du dépôt
+
+Résultat : 7/7 vérifications réussies, 0 attention, 0 échec(s)

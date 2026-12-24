@@ -1,0 +1,278 @@
+python verif_tp7.py
+== Prérequis du TP7 ==
+  [OK       ] P1  Python 3.12.0 (3.11 ou plus requis)
+  [ÉCHEC    ] P2  bibliothèques manquantes : chromadb (section 4)
+  [OK       ] P3  serveur joignable sur http://localhost:11434/v1 (4 modèle(s))
+  [OK       ] P4  modèle qwen2.5:3b présent
+  [OK       ] P5  génération JSON valide en 8.0 s (le premier appel charge le modèle)
+  [ÉCHEC    ] P6  modèle d'embedding non vérifié (ModuleNotFoundError) : installez d'abord les bibliothèques (section 4)
+  [OK       ] P7  65 Go libres sur le disque du dépôt
+
+Résultat : 5/7 vérifications réussies, 0 attention, 2 échec(s)
+  Code de sortie : 1
+python scripts/t1_appel.py
+cible : http://localhost:11434/v1  modèle : qwen2.5:3b  local : True
+
+appel 1 : Qu'est-ce que Docker Compose ?
+  Docker Compose est un outil open source qui permet de définir et de déployer des applications Docker à l'aide d'un seul fichier YAML.
+  latence 5.9 s, tokens {'prompt_tokens': 31, 'completion_tokens': 34}
+
+appel 2 : Qu'est-ce qu'un embedding ?
+  Un embedding est une représentation vectorielle de données, souvent utilisée dans le contexte des réseaux de neurones pour représenter les données comme les mots ou les images de manière numérique.
+  latence 3.6 s, tokens {'prompt_tokens': 30, 'completion_tokens': 42}
+
+  Code de sortie : 0
+python scripts/t2_json.py
+--- essai 1 (61.2 s) ---
+{
+  "$defs": {
+    "Citation": {
+      "properties": {
+        "source": {
+          "description": "nom du fichier du passage cité",
+          "title": "Source",
+          "type": "string"
+        },
+        "section": {
+          "default": "",
+          "description": "titre de la section du passage",
+          "title": "Section",
+          "type": "string"
+        },
+        "extrait": {
+          "description": "extrait recopié mot pour mot depuis le passage",
+          "minLength": 1,
+          "title": "Extrait",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "extrait"
+      ],
+      "title": "Citation",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "reponse": {
+      "description": "réponse rédigée en français",
+      "title": "Reponse",
+      "type": "string"
+    },
+    "citations": {
+      "items": {
+        "$ref": "#/$defs/Citation"
+      },
+      "title": "Citations",
+      "type": "array"
+    },
+    "confiance": {
+      "description": "confiance entre 0 et 1",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confiance",
+      "type": "number"
+    },
+    "hors_corpus": {
+      "description": "vrai si les passages ne permettent pas de répondre",
+      "title": "Hors Corpus",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "reponse",
+    "confiance",
+    "hors_corpus"
+  ],
+  "title": "RagAnswer",
+  "type": "object"
+}
+
+--- essai 2 (49.9 s) ---
+{
+  "$defs": {
+    "Citation": {
+      "properties": {
+        "source": {
+          "description": "nom du fichier du passage cité",
+          "title": "Source",
+          "type": "string"
+        },
+        "section": {
+          "default": "",
+          "description": "titre de la section du passage",
+          "title": "Section",
+          "type": "string"
+        },
+        "extrait": {
+          "description": "extrait recopié mot pour mot depuis le passage",
+          "minLength": 1,
+          "title": "Extrait",
+          "type": "string"
+        }
+      },
+      "required": [
+        "source",
+        "extrait"
+      ],
+      "title": "Citation",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "reponse": {
+      "description": "réponse rédigée en français",
+      "title": "Reponse",
+      "type": "string"
+    },
+    "citations": {
+      "items": {
+        "$ref": "#/$defs/Citation"
+      },
+      "title": "Citations",
+      "type": "array"
+    },
+    "confiance": {
+      "description": "confiance entre 0 et 1",
+      "maximum": 1.0,
+      "minimum": 0.0,
+      "title": "Confiance",
+      "type": "number"
+    },
+    "hors_corpus": {
+      "description": "vrai si les passages ne permettent pas de répondre",
+      "title": "Hors Corpus",
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "reponse",
+    "confiance",
+    "hors_corpus"
+  ],
+  "title": "RagAnswer",
+  "type": "object"
+}
+
+ échec : sortie invalide après 2 essais : reponse : Field required ; confiance : Field required ; hors_corpus : Field required
+ Code de sortie : 1
+python scripts/t3_similarites.py
+5 phrases, vecteurs de dimension 384, norme de la première : 1.00
+
+[[1.   0.71 0.42 0.44 0.46]
+ [0.71 1.   0.42 0.47 0.41]
+ [0.42 0.42 1.   0.61 0.47]
+ [0.44 0.47 0.61 1.   0.42]
+ [0.46 0.41 0.47 0.42 1.  ]]
+
+  0 : Comment réserver un billet de train ?
+  1 : Acheter un titre de transport pour voyager en TGV
+  2 : La moyenne d'un échantillon estime l'espérance
+  3 : Calculer un intervalle de confiance à 95 %
+  4 : Mon chat dort sur le canapé
+ Could not reach the Hub (Cannot reach https://huggingface.co/api/models/ibm-granite/granite-embedding-107m-multilingual: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'ibm-granite/granite-embedding-107m-multilingual'.
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 1923.43it/s]
+This model was loaded in torch.bfloat16 on CPU. Depending on your CPU, inference may be significantly slower than with torch.float32. Consider comparing inference speeds by loading with `model_kwargs={"dtype": torch.float32}`.
+ Code de sortie : 0
+python scripts/t5_recherche.py Quelle est la capitale de l'Australie? -k 1
+[1] score=0.5834 | Support_semaines9_et_11.md | 9.5 Exécution et sorties relevées
+9.5 Exécution et sorties relevées
+Recherche (scores de similarité relevés sur trois passages de test) :
+
+```
+Quelle commande démarre plusieurs services avec Compose ?  -> [0.71, 0.0, 0.0]
+Que enregistre MLflow ?                                    -> [0.53, 0.0, 0.0]
+Quelle est la capitale du Maroc ?                          -> [0.0, 0.0, 0.0]
+```
+
+Réponses :
+
+```
+repondre("Que enregistre MLflow ?", ...)
+  -> {'reponse': '(réponse du modèle)',
+      'sources': ['MLflow enregistre les paramètres, les métriques et les artefacts de chaque entraînement.']}
+repondre("Quelle est la capitale du Maroc ?", ...)
+  -> {'reponse': 'Je ne sais pas', 'sources': []}
+```
+
+Trois tests couvrent ce module : le bon passage est retrouvé, une question hors sujet ne déclenche aucun appel au modèle, et le recouvrement du découpage est correct. 
+
+ Could not reach the Hub (Cannot reach https://huggingface.co/api/models/ibm-granite/granite-embedding-107m-multilingual: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'ibm-granite/granite-embedding-107m-multilingual'.
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2414.83it/s]
+This model was loaded in torch.bfloat16 on CPU. Depending on your CPU, inference may be significantly slower than with torch.float32. Consider comparing inference speeds by loading with `model_kwargs={"dtype": torch.float32}`.
+ Code de sortie : 0
+python -m rag.eval --recherche
+rappel@k                   0.91
+score_top_min_in           0.62
+score_top_max_out          0.69
+
+   {'q': 'Quelle commande permet de télécharger le modèle de langage ?', 'top': 0.8, 'retrouve': True, 'premier': '3. Télécharger le modèle de langag'}
+   {'q': 'Quel modèle utiliser si la machine manque de mémoire ?', 'top': 0.76, 'retrouve': True, 'premier': '3. Télécharger le modèle de langag'}
+   {'q': 'Comment vérifier automatiquement les prérequis du TP7 ?', 'top': 0.73, 'retrouve': True, 'premier': 'TP7 : prérequis à préparer une sem'}
+   {'q': 'Pourquoi faut-il écrire curl.exe sous PowerShell ?', 'top': 0.7, 'retrouve': True, 'premier': '8. Les cinq pièges à retenir'}
+   {'q': 'Que faut-il rendre à la fin du TP6 ?', 'top': 0.77, 'retrouve': True, 'premier': '1. Ce dont vous avez besoin'}
+   {'q': 'Quel résultat doit donner le test de réception du TP6 ?', 'top': 0.72, 'retrouve': False, 'premier': "5. Ce qu'il faut rendre"}
+   {'q': 'Pourquoi découper les documents avec un recouvrement ?', 'top': 0.67, 'retrouve': True, 'premier': '9.3 Schéma 2 : le découpage avec r'}
+   {'q': "Que se passe-t-il quand aucun passage n'atteint le seuil de ", 'top': 0.67, 'retrouve': True, 'premier': '9.7 Questions de contrôle'}
+   {'q': "Pourquoi mesurer séparément le taux d'abstention et le F1 ?", 'top': 0.8, 'retrouve': True, 'premier': '11.7 Questions de contrôle'}
+   {'q': "Pourquoi ne faut-il pas charger un fichier .joblib d'origine", 'top': 0.72, 'retrouve': True, 'premier': "11.5 Schéma 2 : les surfaces d'att"}
+   {'q': "Quelle est la capitale de l'Australie ?", 'top': 0.59, 'retrouve': None, 'premier': '9.5 Exécution et sorties relevées'}
+   {'q': 'Comment configurer un Ingress Kubernetes ?', 'top': 0.64, 'retrouve': None, 'premier': '2. Objectifs mesurables'}
+   {'q': 'Quelle note ai-je obtenue au TP3 ?', 'top': 0.68, 'retrouve': None, 'premier': '3. Télécharger le modèle de langag'}
+   {'q': "Combien coûte un billet d'avion pour Paris ?", 'top': 0.61, 'retrouve': None, 'premier': '3. Télécharger le modèle de langag'}
+   {'q': 'Combien de paramètres compte le modèle GPT-4 ?', 'top': 0.69, 'retrouve': None, 'premier': '3. Télécharger le modèle de langag'}
+   {'q': 'À quoi sert le nettoyage des commentaires HTML du corpus ?', 'top': 0.62, 'retrouve': True, 'premier': '8. Les cinq pièges à retenir'}
+   {'q': 'Quel est le prix du café au Japon ?', 'top': 0.58, 'retrouve': None, 'premier': '7. Métriques'}
+ Could not reach the Hub (Cannot reach https://huggingface.co/api/models/ibm-granite/granite-embedding-107m-multilingual: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'ibm-granite/granite-embedding-107m-multilingual'.
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 2321.65it/s]
+This model was loaded in torch.bfloat16 on CPU. Depending on your CPU, inference may be significantly slower than with torch.float32. Consider comparing inference speeds by loading with `model_kwargs={"dtype": torch.float32}`.
+ Code de sortie : 0
+python -m pytest -q tests/test_rag.py
+...............                                                          [100%]
+============================== warnings summary ===============================
+.venv\Lib\site-packages\starlette\testclient.py:37
+  C:\Users\Kholoud\Documents\5IIR\IA-DEV-DEP\sentiment-app\.venv\Lib\site-packages\starlette\testclient.py:37: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+15 passed, 1 warning in 23.04s
+  Code de sortie : 0
+python -m rag.eval
+rappel@k                   0.91
+exactitude_citations       0.36
+fidelite_mots_cles         0.45
+abstention_hors_corpus     1.0
+appels_llm                 15
+citations_rejetees         3
+
+   {'q': 'Quelle commande permet de télécharger le', 'attendu_hors': False, 'obtenu_hors': False, 'citations': 1, 'rejetees': 0, 'llm': True}
+   {'q': 'Quel modèle utiliser si la machine manqu', 'attendu_hors': False, 'obtenu_hors': True, 'citations': 0, 'rejetees': 1, 'llm': True}
+   {'q': 'Comment vérifier automatiquement les pré', 'attendu_hors': False, 'obtenu_hors': True, 'citations': 0, 'rejetees': 1, 'llm': True}
+   {'q': 'Pourquoi faut-il écrire curl.exe sous Po', 'attendu_hors': False, 'obtenu_hors': True, 'citations': 0, 'rejetees': 0, 'llm': True}
+   {'q': 'Que faut-il rendre à la fin du TP6 ?', 'attendu_hors': False, 'obtenu_hors': True, 'citations': 0, 'rejetees': 0, 'llm': True}
+   {'q': 'Quel résultat doit donner le test de réc', 'attendu_hors': False, 'obtenu_hors': True, 'citations': 0, 'rejetees': 0, 'llm': True}
+   {'q': 'Pourquoi découper les documents avec un ', 'attendu_hors': False, 'obtenu_hors': True, 'citations': 0, 'rejetees': 1, 'llm': True}
+   {'q': "Que se passe-t-il quand aucun passage n'", 'attendu_hors': False, 'obtenu_hors': True, 'citations': 0, 'rejetees': 0, 'llm': True}
+   {'q': "Pourquoi mesurer séparément le taux d'ab", 'attendu_hors': False, 'obtenu_hors': False, 'citations': 1, 'rejetees': 0, 'llm': True}
+   {'q': 'Pourquoi ne faut-il pas charger un fichi', 'attendu_hors': False, 'obtenu_hors': False, 'citations': 1, 'rejetees': 0, 'llm': True}
+   {'q': "Quelle est la capitale de l'Australie ?", 'attendu_hors': True, 'obtenu_hors': True, 'citations': 0, 'rejetees': 0, 'llm': False}
+   {'q': 'Comment configurer un Ingress Kubernetes', 'attendu_hors': True, 'obtenu_hors': True, 'citations': 0, 'rejetees': 0, 'llm': True}
+   {'q': 'Quelle note ai-je obtenue au TP3 ?', 'attendu_hors': True, 'obtenu_hors': True, 'citations': 0, 'rejetees': 0, 'llm': True}
+   {'q': "Combien coûte un billet d'avion pour Par", 'attendu_hors': True, 'obtenu_hors': True, 'citations': 0, 'rejetees': 0, 'llm': True}
+   {'q': 'Combien de paramètres compte le modèle G', 'attendu_hors': True, 'obtenu_hors': True, 'citations': 0, 'rejetees': 0, 'llm': True}
+   {'q': 'À quoi sert le nettoyage des commentaire', 'attendu_hors': False, 'obtenu_hors': False, 'citations': 1, 'rejetees': 0, 'llm': True}
+   {'q': 'Quel est le prix du café au Japon ?', 'attendu_hors': True, 'obtenu_hors': True, 'citations': 0, 'rejetees': 0, 'llm': False}
+ Could not reach the Hub (Cannot reach https://huggingface.co/api/models/ibm-granite/granite-embedding-107m-multilingual: offline mode is enabled. To disable it, please unset the `HF_HUB_OFFLINE` environment variable.). Using cached commit hash for 'ibm-granite/granite-embedding-107m-multilingual'.
+
+Loading weights:   0%|          | 0/103 [00:00<?, ?it/s]
+Loading weights:  59%|█████▉    | 61/103 [00:00<00:00, 608.92it/s]
+Loading weights: 100%|██████████| 103/103 [00:00<00:00, 875.14it/s]
+This model was loaded in torch.bfloat16 on CPU. Depending on your CPU, inference may be significantly slower than with torch.float32. Consider comparing inference speeds by loading with `model_kwargs={"dtype": torch.float32}`.
+ Code de sortie : 0

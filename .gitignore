@@ -24,7 +24,6 @@ mlflow.db
 !.vscode/settings.json
 !.vscode/extensions.json
 .idea/
-.claude/
 .DS_Store
 Thumbs.db
 
@@ -38,3 +37,11 @@ htmlcov/
 .mypy_cache/
 .ruff_cache/
 !data/jeu_or.csv
+
+# Corpus et jeu d’évaluation du RAG
+!data/corpus/
+!data/corpus/**
+!data/eval/
+!data/eval/**
+data/chroma/
+tp8/.runs/

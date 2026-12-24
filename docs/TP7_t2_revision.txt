@@ -1,0 +1,29 @@
+--- essai 1 (68.2 s) ---
+{
+  "reponse": "Un conteneur Docker est une instance d'une image Docker. Une image Docker est un fichier de configuration qui définit un conteneur. Les conteneurs Docker sont utilisés pour créer des environnements de développement isolés et réutilisables.",
+  "citations": [
+    {
+      "source": "TP6_enonce.md",
+      "section": "",
+      "extrait": "Un conteneur Docker est une instance d'une image Docker. Une image Docker est un fichier de configuration qui définit un conteneur. Les conteneurs Docker sont utilisés pour créer des environnements de développement isolés et réutilisables."
+    }
+  ],
+  "confiance": 1.5,
+  "hors_corpus": false
+}
+
+--- essai 2 (75.9 s) ---
+{
+  "reponse": "Un conteneur Docker est une instance d'une image Docker. Une image Docker est un fichier de configuration qui définit un conteneur. Les conteneurs Docker sont utilisés pour créer des environnements de développement isolés et réutilisables.",
+  "citations": [
+    {
+      "source": "TP6_enonce.md",
+      "section": "",
+      "extrait": "Un conteneur Docker est une instance d'une image Docker. Une image Docker est un fichier de configuration qui définit un conteneur. Les conteneurs Docker sont utilisés pour créer des environnements de développement isolés et réutilisables."
+    }
+  ],
+  "confiance": 1.0,
+  "hors_corpus": false
+}
+
+objet validé après 2 essai(s) : confiance = 1.0, 1 citation(s), hors_corpus = False

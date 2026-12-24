@@ -57,3 +57,29 @@ def test_format_de_sortie(predicteur):
     assert 0.0 <= sortie["score"] <= 1.0
     with pytest.raises(ValueError):
         predicteur("   ")
+
+
+@pytest.mark.parametrize(
+    "texte, attendu",
+    [
+        ("sourire", "positive"), ("content", "positive"), ("pas content", "negative"),
+        ("horrible", "negative"), ("pas satisfait", "negative"),
+    ],
+)
+def test_avis_courts(predicteur, texte, attendu):
+    assert predicteur(texte)["label"] == attendu
+
+
+def test_confiance_faible_est_indeterminee(monkeypatch):
+    import numpy as np
+
+    from sentiment_app import predict as module
+
+    class ModeleIncertain:
+        classes_ = np.array(["negative", "positive"])
+
+        def predict_proba(self, textes):
+            return np.array([[0.52, 0.48]])
+
+    monkeypatch.setattr(module, "charger_modele", lambda: ModeleIncertain())
+    assert module.predict("texte inconnu") == {"label": "indetermine", "score": 0.52}

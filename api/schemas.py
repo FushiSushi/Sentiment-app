@@ -1,3 +1,4 @@
+
 """Schemas de validation des requêtes et réponses de l'API."""
 
 from typing import Literal
@@ -8,11 +9,7 @@ Label = Literal["POSITIVE", "NEGATIVE", "INDETERMINE"]
 
 
 class PredictRequest(BaseModel):
-    text: str = Field(
-        min_length=1,
-        max_length=2000,
-        description="Texte de l'avis client à analyser (1 à 2000 caractères).",
-    )
+    text: str = Field(min_length=1, max_length=2000)
 
     @field_validator("text")
     @classmethod
@@ -23,5 +20,5 @@ class PredictRequest(BaseModel):
 
 
 class PredictResponse(BaseModel):
-    label: Label = Field(description="Verdict de sentiment : POSITIVE, NEGATIVE ou INDETERMINE.")
-    score: float = Field(ge=0, le=1, description="Score de confiance du modèle entre 0 et 1.")
+    label: Label
+    score: float = Field(ge=0, le=1)

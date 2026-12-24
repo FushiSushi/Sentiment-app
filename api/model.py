@@ -1,11 +1,10 @@
-"""Modèle de prédiction et logique métier pour l'API (TP4)."""
+
+"""Modèle de prédiction et logique métier pour l'API."""
 
 from typing import Any, Literal, TypedDict
 
 from api.schemas import Label
-from src.predict import charger_modele
-
-SEUIL_ABSTENTION: float = 0.60
+from sentiment_app.predict import SEUIL_ABSTENTION, charger_modele
 
 CORRESPONDANCE_LABELS: dict[str, Literal["POSITIVE", "NEGATIVE"]] = {
     "positive": "POSITIVE",
@@ -19,22 +18,20 @@ class PredictionResult(TypedDict):
 
 
 class SentimentClassifier:
-    """Classe encapsulant le modèle scikit-learn et la règle d'abstention."""
+    """Classe encapsulant le modèle et la règle d'abstention."""
 
     def __init__(self, pipeline: Any = None) -> None:
         self.pipeline: Any = pipeline if pipeline is not None else charger_modele()
         self._verifier_classes()
 
     def _verifier_classes(self) -> None:
-        """Vérifie au démarrage que les classes du modèle sont connues."""
         classes = getattr(self.pipeline, "classes_", None)
         if classes is not None:
-            for c in classes:
-                if c not in CORRESPONDANCE_LABELS:
-                    raise ValueError(f"Classe inconnue dans le modèle: {c}")
+            for classe in classes:
+                if classe not in CORRESPONDANCE_LABELS:
+                    raise ValueError(f"Classe inconnue dans le modèle : {classe}")
 
     def predict(self, texte: str) -> PredictionResult:
-        """Prédit le sentiment d'un texte ou s'abstient si la confiance est trop faible."""
         if not isinstance(texte, str) or not texte.strip():
             raise ValueError("texte vide")
 
@@ -44,7 +41,12 @@ class SentimentClassifier:
         if score < SEUIL_ABSTENTION:
             return {"label": "INDETERMINE", "score": round(score, 4)}
 
-        classe_predite = str(self.pipeline.classes_[probas.argmax()])
-        label: Label = CORRESPONDANCE_LABELS.get(classe_predite, "INDETERMINE")
+        classe = str(self.pipeline.classes_[probas.argmax()])
+        label: Label = CORRESPONDANCE_LABELS.get(classe, "INDETERMINE")
+
         return {"label": label, "score": round(score, 4)}
 
+
+def load_model() -> SentimentClassifier:
+    """Charge le modèle et retourne le classifieur utilisé par la CLI."""
+    return SentimentClassifier()

@@ -51,6 +51,42 @@ def construire_pipeline() -> Pipeline:
     ])
 
 
+def enrichir_entrainement() -> tuple[list[str], list[str]]:
+    """Exemples courts rédigés pour couvrir les avis d'un mot."""
+    mots = {
+        "positive": [
+            "sourire", "excellent", "formidable", "parfait", "super", "génial",
+            "satisfait", "merci", "impeccable", "agréable", "magnifique", "adorable",
+            "content", "contente",
+        ],
+        "negative": [
+            "horrible", "catastrophe", "décevant", "nul", "détestable", "affreux",
+            "mécontent", "désastre", "insupportable", "lamentable", "déception", "colère",
+        ],
+    }
+    textes, labels = [], []
+    for label, termes in mots.items():
+        for terme in termes:
+            for texte in (terme, f"Mon avis : {terme}", f"Je trouve cela {terme}"):
+                textes.append(texte)
+                labels.append(label)
+    for terme in ("satisfait", "content", "excellent", "parfait", "impeccable", "agréable"):
+        for texte in (f"pas {terme}", f"je ne suis pas {terme}", f"vraiment pas {terme}"):
+            textes.append(texte)
+            labels.append("negative")
+    for texte in ("aucun problème", "pas de problème", "sans problème", "rien à redire"):
+        textes.extend([texte, f"Mon avis : {texte}"])
+        labels.extend(["positive", "positive"])
+    for texte in (
+        "pas mal", "pas mal du tout", "ce produit est pas mal",
+        "je ne regrette pas", "aucun regret", "je ne regrette pas mon choix",
+        "je ne regrette pas cette décision", "pas déçu", "je ne suis pas déçu",
+    ):
+        textes.append(texte)
+        labels.append("positive")
+    return textes, labels
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--allocine", action="store_true", help="utiliser le jeu public Allociné")
@@ -66,7 +102,21 @@ def main() -> int:
     print(f"{len(X_train)} avis d'entraînement, {len(X_test)} de test")
 
     pipeline = construire_pipeline()
-    pipeline.fit(X_train, y_train)
+    n_exemples_ajoutes = 0
+    if source == "demo":
+        textes, labels = enrichir_entrainement()
+        n_exemples_ajoutes = len(textes)
+        # Renforcer les adjectifs courts et leurs formes négatives.
+        poids = [
+            2.0 if "pas content" in t else 1.6 if "content" in t or "contente" in t else 1.0
+            for t in textes
+        ]
+        pipeline.fit(
+            list(X_train) + textes, list(y_train) + labels,
+            clf__sample_weight=[1.0] * len(X_train) + poids,
+        )
+    else:
+        pipeline.fit(X_train, y_train)
     print(f"Vocabulaire : {len(pipeline.named_steps['tfidf'].vocabulary_)} termes")
 
     rapport = classification_report(y_test, pipeline.predict(X_test), output_dict=True, zero_division=0)
@@ -79,6 +129,7 @@ def main() -> int:
         "source": source,
         "date": date.today().isoformat(),
         "n_train": len(X_train),
+        "n_exemples_ajoutes": n_exemples_ajoutes,
         "n_test": len(X_test),
         "f1_macro": round(f1, 4),
         "accuracy": round(rapport["accuracy"], 4),
